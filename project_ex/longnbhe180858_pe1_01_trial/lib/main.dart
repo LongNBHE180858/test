@@ -1,25 +1,19 @@
 import 'package:flutter/material.dart';
-import 'view/he180858_vehicle_list_screen.dart';
+import 'view/he180858_course_list_screen.dart';
+
 void main() {
-  runApp(const HE180858VehicleApp());
+  runApp(MyApp());
 }
 
-class HE180858VehicleApp extends StatelessWidget {
-  const HE180858VehicleApp({super.key});
-
-  // This widget is the root of your application.
+class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Vehicle Management',
+      title: 'Course Management App',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-        ),
-        useMaterial3: true,
+        primarySwatch: Colors.blue,
       ),
-      home: const HE180858VehicleListScreen(),
+      home: HE180858CourseListScreen(),
     );
   }
 }
