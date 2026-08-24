@@ -46,6 +46,7 @@ class _HE180858CourseListScreenState extends State<HE180858CourseListScreen> {
               Navigator.pop(context);
               if (course.courseID != null) {
                 await HE180858CourseDatabaseService.instance.delete(course.courseID!);
+                if (!mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(content: Text('Delete successful!')),
                 );
@@ -82,9 +83,11 @@ class _HE180858CourseListScreenState extends State<HE180858CourseListScreen> {
                 
                 final courses = snapshot.data!;
                 return SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: SingleChildScrollView(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
                     child: DataTable(
+                      columnSpacing: 16,
+                      horizontalMargin: 12,
                       columns: const [
                         DataColumn(label: Text('#')),
                         DataColumn(label: Text('Course No')),
